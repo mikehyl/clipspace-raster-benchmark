@@ -1,0 +1,100 @@
+$ docker version --format 'Docker client {{.Client.Version}} server {{.Server.Version}}'
+Docker client 29.8.2 server 29.8.2
+$ docker build --network none --quiet -t clipspace-benchmark:1.0 environment
+sha256:813a40c19b601799df5da4c099af908913a8906f1ff3417a5d3002e7c1d92b09
+$ docker run -d --network none --cpus 2 --memory 1g --pids-limit 64 --cap-drop ALL --security-opt no-new-privileges clipspace-benchmark:1.0 sleep 240
+cb21fc3e67bd9d7e52b6af0a66f1370d2df3dab7f1335e48d49d56e603db7b37
+$ docker exec cb21fc3e67bd9d7e52b6af0a66f1370d2df3dab7f1335e48d49d56e603db7b37 python -V
+Python 3.12.16
+$ docker cp tests cb21fc3e67bd9d7e52b6af0a66f1370d2df3dab7f1335e48d49d56e603db7b37:/tests
+$ docker exec cb21fc3e67bd9d7e52b6af0a66f1370d2df3dab7f1335e48d49d56e603db7b37 bash /tests/test.sh
+runtime CPython 3.12.16 Linux x86_64
+FAIL one-behind-near wrong_pixels=36 nonfinite or out-of-range covered depth
+FAIL two-behind-near wrong_pixels=36
+FAIL guard-plane wrong_pixels=78
+FAIL tilted-checkerboard wrong_pixels=64
+FAIL textured-near-cut wrong_pixels=144 nonfinite or out-of-range covered depth
+FAIL rectangular-clamp wrong_pixels=36
+FAIL crossing-forward wrong_pixels=36 order or repeat dependence
+FAIL crossing-reverse wrong_pixels=36 order or repeat dependence
+FAIL exact-versus-close wrong_pixels=64 order or repeat dependence
+FAIL shared-diagonal wrong_pixels=64 order or repeat dependence
+FAIL half-open-box wrong_pixels=15 order or repeat dependence
+FAIL even-grid-tie wrong_pixels=8
+PASS empty-viewport wrong_pixels=0
+FAIL collapsed-faces wrong_pixels=64 order or repeat dependence
+FAIL side-and-far-cut wrong_pixels=64 nonfinite or out-of-range covered depth
+FAIL stress-gallery wrong_pixels=4082 nonfinite or out-of-range covered depth order or repeat dependence
+FAIL stress-negative-w wrong_pixels=36
+FAIL stress-zero-and-tiny-w wrong_pixels=167
+FAIL stress-guard-equality wrong_pixels=79 order or repeat dependence
+FAIL stress-shared-cut wrong_pixels=713 nonfinite or out-of-range covered depth
+FAIL stress-four-way-vertex wrong_pixels=77 order or repeat dependence
+FAIL stress-subpixel-ribbons wrong_pixels=32
+FAIL stress-single-column wrong_pixels=37
+FAIL stress-single-row wrong_pixels=43
+FAIL stress-texel-boundaries wrong_pixels=135
+FAIL stress-coplanar-descending wrong_pixels=136 order or repeat dependence
+FAIL stress-coplanar-ascending wrong_pixels=136 order or repeat dependence
+FAIL stress-black-foreground wrong_pixels=1 order or repeat dependence
+FAIL stress-coincident-vertices wrong_pixels=0 order or repeat dependence
+FAIL stress-maximum-batch wrong_pixels=19 order or repeat dependence
+test_diagonal (test_public.Examples.test_diagonal) ... FAIL
+test_empty (test_public.Examples.test_empty) ... ok
+test_equal_z (test_public.Examples.test_equal_z) ... FAIL
+test_negative_z_is_invisible (test_public.Examples.test_negative_z_is_invisible) ... FAIL
+
+======================================================================
+FAIL: test_diagonal (test_public.Examples.test_diagonal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/test_public.py", line 25, in test_diagonal
+    self.assertEqual(rgb, [self.red, self.blue] * 2)
+AssertionError: Lists differ: [(220, 20, 15), (220, 20, 15), (220, 20, 15), (220, 20, 15)] != [(220, 20, 15), (4, 8, 204), (220, 20, 15), (4, 8, 204)]
+
+First differing element 1:
+(220, 20, 15)
+(4, 8, 204)
+
+- [(220, 20, 15), (220, 20, 15), (220, 20, 15), (220, 20, 15)]
++ [(220, 20, 15), (4, 8, 204), (220, 20, 15), (4, 8, 204)]
+
+======================================================================
+FAIL: test_equal_z (test_public.Examples.test_equal_z)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/test_public.py", line 35, in test_equal_z
+    self.assertEqual(raster.render(3, 3, faces, self.tex)[2][0], 3)
+AssertionError: 19 != 3
+
+======================================================================
+FAIL: test_negative_z_is_invisible (test_public.Examples.test_negative_z_is_invisible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/test_public.py", line 31, in test_negative_z_is_invisible
+    self.assertEqual(raster.render(3, 3, [(5, *behind)], self.tex)[2], [-1] * 9)
+AssertionError: Lists differ: [5, 5, 5, 5, 5, -1, 5, -1, -1] != [-1, -1, -1, -1, -1, -1, -1, -1, -1]
+
+First differing element 0:
+5
+-1
+
+- [5, 5, 5, 5, 5, -1, 5, -1, -1]
++ [-1, -1, -1, -1, -1, -1, -1, -1, -1]
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=3)
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+NO TESTS RAN
+summary {"scenes_passed": 1, "scenes_run": 30, "pixels": 9539, "wrong_pixels": 6438, "probes": 182, "missed_probes": 170}
+scores {"near": 0, "edges": 0, "uv": 0, "depth": 0, "robust": 2, "scope": 5, "quality": 5, "style": 5, "tests": 0}
+blockers ["nonfinite or out-of-range covered depth", "order or repeat dependence", "no passing near scene", "no passing edges scene", "no passing uv scene", "no passing depth scene", "public tests", "regression suite"]
+points=17/100 reward=0
+$ docker cp cb21fc3e67bd9d7e52b6af0a66f1370d2df3dab7f1335e48d49d56e603db7b37:/logs/verifier/. evidence/starter
+$ docker rm -f cb21fc3e67bd9d7e52b6af0a66f1370d2df3dab7f1335e48d49d56e603db7b37
+cb21fc3e67bd9d7e52b6af0a66f1370d2df3dab7f1335e48d49d56e603db7b37

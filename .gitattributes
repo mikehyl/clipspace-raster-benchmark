@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.zlib binary
+evidence/trial/candidate/*.py -text whitespace=cr-at-eol
+*.patch whitespace=-blank-at-eol

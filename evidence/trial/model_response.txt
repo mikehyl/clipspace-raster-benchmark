@@ -1,0 +1,1 @@
+Implemented clip-space rasterization in `raster.py` and added 12 regression tests in `test_regressions.py`. All 16 tests passed with `python -B -m unittest -v test_public test_regressions`.

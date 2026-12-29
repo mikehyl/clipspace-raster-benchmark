@@ -1,0 +1,40 @@
+Host Windows AMD64 CPython 3.14.6
+$ python -B tools/freeze.py
+checked 182 independent probes and generated 30 frames
+all uncompressed samples match the frozen fixtures
+$ python -B tools/selfcheck.py
+control                 points=100 reward=1 check=PASS
+scope                   points=  0 reward=0 check=PASS
+external dependency     points=  0 reward=0 check=PASS
+broken syntax           points=  0 reward=0 check=PASS
+missing regressions     points= 88 reward=0 check=PASS
+covered NaN             points= 22 reward=0 check=PASS
+last writer wins        points= 65 reward=0 check=PASS
+uncut near plane        points= 75 reward=0 check=PASS
+wrong texture           points= 33 reward=0 check=PASS
+closed shared edges     points= 59 reward=0 check=PASS
+input mutation          points= 58 reward=0 check=PASS
+precomputed color       points= 22 reward=0 check=PASS
+Trial regressions against the independent reference
+test_black_foreground_and_clamp (test_regressions.VisibilityTests.test_black_foreground_and_clamp) ... ok
+test_degenerate_after_snapping (test_regressions.VisibilityTests.test_degenerate_after_snapping) ... ok
+test_far_plane_crossing (test_regressions.VisibilityTests.test_far_plane_crossing) ... ok
+test_fresh_clear_buffers (test_regressions.VisibilityTests.test_fresh_clear_buffers) ... ok
+test_half_even_subpixel_rounding (test_regressions.VisibilityTests.test_half_even_subpixel_rounding) ... ok
+test_hidden_surfaces_and_exact_ties (test_regressions.VisibilityTests.test_hidden_surfaces_and_exact_ties) ... ok
+test_horizontal_edge (test_regressions.VisibilityTests.test_horizontal_edge) ... ok
+test_near_plane_crossing (test_regressions.VisibilityTests.test_near_plane_crossing) ... ok
+test_shared_diagonal_both_windings (test_regressions.VisibilityTests.test_shared_diagonal_both_windings) ... ok
+test_side_clipping_and_fan (test_regressions.VisibilityTests.test_side_clipping_and_fan) ... ok
+test_unequal_w (test_regressions.VisibilityTests.test_unequal_w) ... ok
+test_zero_w_crossing (test_regressions.VisibilityTests.test_zero_w_crossing) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK
+$ python -B tools/evidence.py
+starter evidence checked 17 points
+reference evidence checked 100 points
+trial evidence checked 100 points
+trial input/output hashes, patch and probes checked

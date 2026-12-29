@@ -1,0 +1,16 @@
+Clip-space Raster Benchmark • Permission notice
+
+To the extent that the contributors hold rights in the original material of
+this package, they grant every recipient a worldwide, perpetual, irrevocable,
+non-exclusive, royalty-free license to use, reproduce, modify, adapt, translate,
+publish, distribute, sublicense, sell and otherwise process that material for
+any purpose, commercial or noncommercial. This covers the task, source files,
+reference answer, tests, rubrics, generated scenes, probe values, images,
+trial output and evaluation records. It expressly includes training, tuning,
+benchmarking and evaluating AI models, creation of derivative datasets and
+distribution of adapted versions. No attribution is required under this grant.
+
+This permission does not license third-party software, service marks or
+services. Those remain subject to their respective terms. It does not restrict
+any rights independently available to the recipient. The material is supplied
+as is, without warranty, to the extent permitted by applicable law.

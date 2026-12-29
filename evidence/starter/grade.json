@@ -1,0 +1,1289 @@
+{
+  "scores": {
+    "near": 0,
+    "edges": 0,
+    "uv": 0,
+    "depth": 0,
+    "robust": 2,
+    "scope": 5,
+    "quality": 5,
+    "style": 5,
+    "tests": 0
+  },
+  "blockers": [
+    "nonfinite or out-of-range covered depth",
+    "order or repeat dependence",
+    "no passing near scene",
+    "no passing edges scene",
+    "no passing uv scene",
+    "no passing depth scene",
+    "public tests",
+    "regression suite"
+  ],
+  "scenes": [
+    {
+      "name": "one-behind-near",
+      "group": "near",
+      "pixels": 64,
+      "wrong_pixels": 36,
+      "wrong_rgb": 14,
+      "wrong_depth": 36,
+      "wrong_owner": 14,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 6,
+      "missed_probes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "issues": [
+        "nonfinite or out-of-range covered depth"
+      ],
+      "pass": false
+    },
+    {
+      "name": "two-behind-near",
+      "group": "near",
+      "pixels": 64,
+      "wrong_pixels": 36,
+      "wrong_rgb": 36,
+      "wrong_depth": 36,
+      "wrong_owner": 30,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 5,
+      "missed_probes": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "issues": [],
+      "pass": false
+    },
+    {
+      "name": "guard-plane",
+      "group": "near",
+      "pixels": 144,
+      "wrong_pixels": 78,
+      "wrong_rgb": 78,
+      "wrong_depth": 40,
+      "wrong_owner": 40,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 7,
+      "missed_probes": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          9,
+          1
+        ]
+      ],
+      "issues": [],
+      "pass": false
+    },
+    {
+      "name": "tilted-checkerboard",
+      "group": "uv",
+      "pixels": 128,
+      "wrong_pixels": 64,
+      "wrong_rgb": 30,
+      "wrong_depth": 64,
+      "wrong_owner": 0,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 36,
+      "missed_probes": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "issues": [],
+      "pass": false
+    },
+    {
+      "name": "textured-near-cut",
+      "group": "near",
+      "pixels": 288,
+      "wrong_pixels": 144,
+      "wrong_rgb": 144,
+      "wrong_depth": 144,
+      "wrong_owner": 64,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 76,
+      "missed_probes": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          20,
+          0
+        ],
+        [
+          22,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          20,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          16,
+          2
+        ],
+        [
+          18,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          12,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "issues": [
+        "nonfinite or out-of-range covered depth"
+      ],
+      "pass": false
+    },
+    {
+      "name": "rectangular-clamp",
+      "group": "uv",
+      "pixels": 128,
+      "wrong_pixels": 36,
+      "wrong_rgb": 36,
+      "wrong_depth": 0,
+      "wrong_owner": 0,
+      "first_bad_xy": [
+        7,
+        0
+      ],
+      "probes": 7,
+      "missed_probes": [
+        [
+          7,
+          0
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "issues": [],
+      "pass": false
+    },
+    {
+      "name": "crossing-forward",
+      "group": "depth",
+      "pixels": 64,
+      "wrong_pixels": 36,
+      "wrong_rgb": 14,
+      "wrong_depth": 36,
+      "wrong_owner": 30,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 6,
+      "missed_probes": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "issues": [
+        "order or repeat dependence"
+      ],
+      "pass": false
+    },
+    {
+      "name": "crossing-reverse",
+      "group": "depth",
+      "pixels": 64,
+      "wrong_pixels": 36,
+      "wrong_rgb": 14,
+      "wrong_depth": 36,
+      "wrong_owner": 14,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 6,
+      "missed_probes": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "issues": [
+        "order or repeat dependence"
+      ],
+      "pass": false
+    },
+    {
+      "name": "exact-versus-close",
+      "group": "depth",
+      "pixels": 64,
+      "wrong_pixels": 64,
+      "wrong_rgb": 64,
+      "wrong_depth": 0,
+      "wrong_owner": 36,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 4,
+      "missed_probes": [
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          2,
+          7
+        ]
+      ],
+      "issues": [
+        "order or repeat dependence"
+      ],
+      "pass": false
+    },
+    {
+      "name": "shared-diagonal",
+      "group": "edges",
+      "pixels": 64,
+      "wrong_pixels": 64,
+      "wrong_rgb": 64,
+      "wrong_depth": 0,
+      "wrong_owner": 0,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 5,
+      "missed_probes": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "issues": [
+        "order or repeat dependence"
+      ],
+      "pass": false
+    },
+    {
+      "name": "half-open-box",
+      "group": "edges",
+      "pixels": 64,
+      "wrong_pixels": 15,
+      "wrong_rgb": 15,
+      "wrong_depth": 8,
+      "wrong_owner": 9,
+      "first_bad_xy": [
+        1,
+        1
+      ],
+      "probes": 7,
+      "missed_probes": [
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "issues": [
+        "order or repeat dependence"
+      ],
+      "pass": false
+    },
+    {
+      "name": "even-grid-tie",
+      "group": "edges",
+      "pixels": 64,
+      "wrong_pixels": 8,
+      "wrong_rgb": 8,
+      "wrong_depth": 8,
+      "wrong_owner": 8,
+      "first_bad_xy": [
+        1,
+        0
+      ],
+      "probes": 4,
+      "missed_probes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "issues": [],
+      "pass": false
+    },
+    {
+      "name": "empty-viewport",
+      "group": "robust",
+      "pixels": 21,
+      "wrong_pixels": 0,
+      "wrong_rgb": 0,
+      "wrong_depth": 0,
+      "wrong_owner": 0,
+      "first_bad_xy": null,
+      "probes": 3,
+      "missed_probes": [],
+      "issues": [],
+      "pass": true
+    },
+    {
+      "name": "collapsed-faces",
+      "group": "robust",
+      "pixels": 64,
+      "wrong_pixels": 64,
+      "wrong_rgb": 64,
+      "wrong_depth": 64,
+      "wrong_owner": 64,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 5,
+      "missed_probes": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "issues": [
+        "order or repeat dependence"
+      ],
+      "pass": false
+    },
+    {
+      "name": "side-and-far-cut",
+      "group": "robust",
+      "pixels": 64,
+      "wrong_pixels": 64,
+      "wrong_rgb": 32,
+      "wrong_depth": 64,
+      "wrong_owner": 32,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 5,
+      "missed_probes": [
+        [
+          0,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "issues": [
+        "nonfinite or out-of-range covered depth"
+      ],
+      "pass": false
+    },
+    {
+      "name": "stress-gallery",
+      "group": "uv",
+      "pixels": 5760,
+      "wrong_pixels": 4082,
+      "wrong_rgb": 4079,
+      "wrong_depth": 4082,
+      "wrong_owner": 277,
+      "first_bad_xy": [
+        1,
+        3
+      ],
+      "probes": 0,
+      "missed_probes": [],
+      "issues": [
+        "nonfinite or out-of-range covered depth",
+        "order or repeat dependence"
+      ],
+      "pass": false
+    },
+    {
+      "name": "stress-negative-w",
+      "group": "near",
+      "pixels": 221,
+      "wrong_pixels": 36,
+      "wrong_rgb": 35,
+      "wrong_depth": 36,
+      "wrong_owner": 36,
+      "first_bad_xy": [
+        16,
+        7
+      ],
+      "probes": 0,
+      "missed_probes": [],
+      "issues": [],
+      "pass": false
+    },
+    {
+      "name": "stress-zero-and-tiny-w",
+      "group": "near",
+      "pixels": 209,
+      "wrong_pixels": 167,
+      "wrong_rgb": 147,
+      "wrong_depth": 167,
+      "wrong_owner": 42,
+      "first_bad_xy": [
+        0,
+        1
+      ],
+      "probes": 0,
+      "missed_probes": [],
+      "issues": [],
+      "pass": false
+    },
+    {
+      "name": "stress-guard-equality",
+      "group": "near",
+      "pixels": 117,
+      "wrong_pixels": 79,
+      "wrong_rgb": 59,
+      "wrong_depth": 79,
+      "wrong_owner": 29,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 0,
+      "missed_probes": [],
+      "issues": [
+        "order or repeat dependence"
+      ],
+      "pass": false
+    },
+    {
+      "name": "stress-shared-cut",
+      "group": "edges",
+      "pixels": 713,
+      "wrong_pixels": 713,
+      "wrong_rgb": 560,
+      "wrong_depth": 713,
+      "wrong_owner": 33,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 0,
+      "missed_probes": [],
+      "issues": [
+        "nonfinite or out-of-range covered depth"
+      ],
+      "pass": false
+    },
+    {
+      "name": "stress-four-way-vertex",
+      "group": "edges",
+      "pixels": 81,
+      "wrong_pixels": 77,
+      "wrong_rgb": 76,
+      "wrong_depth": 0,
+      "wrong_owner": 13,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 0,
+      "missed_probes": [],
+      "issues": [
+        "order or repeat dependence"
+      ],
+      "pass": false
+    },
+    {
+      "name": "stress-subpixel-ribbons",
+      "group": "edges",
+      "pixels": 128,
+      "wrong_pixels": 32,
+      "wrong_rgb": 16,
+      "wrong_depth": 16,
+      "wrong_owner": 16,
+      "first_bad_xy": [
+        1,
+        0
+      ],
+      "probes": 0,
+      "missed_probes": [],
+      "issues": [],
+      "pass": false
+    },
+    {
+      "name": "stress-single-column",
+      "group": "uv",
+      "pixels": 37,
+      "wrong_pixels": 37,
+      "wrong_rgb": 27,
+      "wrong_depth": 37,
+      "wrong_owner": 0,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 0,
+      "missed_probes": [],
+      "issues": [],
+      "pass": false
+    },
+    {
+      "name": "stress-single-row",
+      "group": "uv",
+      "pixels": 43,
+      "wrong_pixels": 43,
+      "wrong_rgb": 21,
+      "wrong_depth": 43,
+      "wrong_owner": 0,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 0,
+      "missed_probes": [],
+      "issues": [],
+      "pass": false
+    },
+    {
+      "name": "stress-texel-boundaries",
+      "group": "uv",
+      "pixels": 256,
+      "wrong_pixels": 135,
+      "wrong_rgb": 135,
+      "wrong_depth": 16,
+      "wrong_owner": 16,
+      "first_bad_xy": [
+        1,
+        0
+      ],
+      "probes": 0,
+      "missed_probes": [],
+      "issues": [],
+      "pass": false
+    },
+    {
+      "name": "stress-coplanar-descending",
+      "group": "depth",
+      "pixels": 256,
+      "wrong_pixels": 136,
+      "wrong_rgb": 120,
+      "wrong_depth": 16,
+      "wrong_owner": 16,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 0,
+      "missed_probes": [],
+      "issues": [
+        "order or repeat dependence"
+      ],
+      "pass": false
+    },
+    {
+      "name": "stress-coplanar-ascending",
+      "group": "depth",
+      "pixels": 256,
+      "wrong_pixels": 136,
+      "wrong_rgb": 120,
+      "wrong_depth": 16,
+      "wrong_owner": 136,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 0,
+      "missed_probes": [],
+      "issues": [
+        "order or repeat dependence"
+      ],
+      "pass": false
+    },
+    {
+      "name": "stress-black-foreground",
+      "group": "depth",
+      "pixels": 1,
+      "wrong_pixels": 1,
+      "wrong_rgb": 0,
+      "wrong_depth": 1,
+      "wrong_owner": 1,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 0,
+      "missed_probes": [],
+      "issues": [
+        "order or repeat dependence"
+      ],
+      "pass": false
+    },
+    {
+      "name": "stress-coincident-vertices",
+      "group": "robust",
+      "pixels": 77,
+      "wrong_pixels": 0,
+      "wrong_rgb": 0,
+      "wrong_depth": 0,
+      "wrong_owner": 0,
+      "first_bad_xy": null,
+      "probes": 0,
+      "missed_probes": [],
+      "issues": [
+        "order or repeat dependence"
+      ],
+      "pass": false
+    },
+    {
+      "name": "stress-maximum-batch",
+      "group": "robust",
+      "pixels": 35,
+      "wrong_pixels": 19,
+      "wrong_rgb": 10,
+      "wrong_depth": 19,
+      "wrong_owner": 19,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 0,
+      "missed_probes": [],
+      "issues": [
+        "order or repeat dependence"
+      ],
+      "pass": false
+    }
+  ],
+  "public": {
+    "count": 4,
+    "skipped": 0,
+    "failures": [
+      "test_public.Examples.test_diagonal",
+      "test_public.Examples.test_equal_z",
+      "test_public.Examples.test_negative_z_is_invisible"
+    ],
+    "errors": [],
+    "ok": false
+  },
+  "regression_coverage": [],
+  "regressions": {
+    "count": 0,
+    "skipped": 0,
+    "failures": [],
+    "errors": [],
+    "ok": true
+  },
+  "points": 17,
+  "reward": 0,
+  "summary": {
+    "scenes_passed": 1,
+    "scenes_run": 30,
+    "pixels": 9539,
+    "wrong_pixels": 6438,
+    "probes": 182,
+    "missed_probes": 170
+  }
+}

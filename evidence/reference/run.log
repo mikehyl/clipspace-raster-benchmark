@@ -1,0 +1,100 @@
+$ docker version --format 'Docker client {{.Client.Version}} server {{.Server.Version}}'
+Docker client 29.8.2 server 29.8.2
+$ docker build --network none --quiet -t clipspace-benchmark:1.0 environment
+sha256:8edd8e475ba85cf42552b5f76a7603f43d75f9107e1788fbb31eb02762ddceea
+$ docker run -d --network none --cpus 2 --memory 1g --pids-limit 64 --cap-drop ALL --security-opt no-new-privileges clipspace-benchmark:1.0 sleep 240
+5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd
+$ docker exec 5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd python -V
+Python 3.12.16
+$ docker cp solution 5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd:/solution
+$ docker exec 5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd bash /solution/solve.sh
+test_diagonal (test_public.Examples.test_diagonal) ... ok
+test_empty (test_public.Examples.test_empty) ... ok
+test_equal_z (test_public.Examples.test_equal_z) ... ok
+test_negative_z_is_invisible (test_public.Examples.test_negative_z_is_invisible) ... ok
+test_clip_interpolates_raw_texture_coordinates (test_regressions.RasterTests.test_clip_interpolates_raw_texture_coordinates) ... ok
+test_crossing_depths_and_exact_id_tie (test_regressions.RasterTests.test_crossing_depths_and_exact_id_tie) ... ok
+test_degenerate_only_after_snapping (test_regressions.RasterTests.test_degenerate_only_after_snapping) ... ok
+test_diagonal_has_exactly_one_owner_in_either_winding (test_regressions.RasterTests.test_diagonal_has_exactly_one_owner_in_either_winding) ... ok
+test_far_plane_cuts_off_outside_samples (test_regressions.RasterTests.test_far_plane_cuts_off_outside_samples) ... ok
+test_horizontal_and_vertical_boundary_samples (test_regressions.RasterTests.test_horizontal_and_vertical_boundary_samples) ... ok
+test_near_plane_includes_zero_depth (test_regressions.RasterTests.test_near_plane_includes_zero_depth) ... ok
+test_perspective_uv_and_screen_linear_depth (test_regressions.RasterTests.test_perspective_uv_and_screen_linear_depth) ... ok
+test_rectangular_target_and_clamped_texture (test_regressions.RasterTests.test_rectangular_target_and_clamped_texture) ... ok
+test_small_depth_difference_beats_smaller_id (test_regressions.RasterTests.test_small_depth_difference_beats_smaller_id) ... ok
+test_subpixel_half_tie_rounds_to_even (test_regressions.RasterTests.test_subpixel_half_tie_rounds_to_even) ... ok
+test_vertex_behind_eye (test_regressions.RasterTests.test_vertex_behind_eye) ... ok
+test_w_guard_clips_before_division (test_regressions.RasterTests.test_w_guard_clips_before_division) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.001s
+
+OK
+$ docker exec 5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd rm -r /solution
+$ docker cp tests 5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd:/tests
+$ docker exec 5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd bash /tests/test.sh
+runtime CPython 3.12.16 Linux x86_64
+PASS one-behind-near wrong_pixels=0
+PASS two-behind-near wrong_pixels=0
+PASS guard-plane wrong_pixels=0
+PASS tilted-checkerboard wrong_pixels=0
+PASS textured-near-cut wrong_pixels=0
+PASS rectangular-clamp wrong_pixels=0
+PASS crossing-forward wrong_pixels=0
+PASS crossing-reverse wrong_pixels=0
+PASS exact-versus-close wrong_pixels=0
+PASS shared-diagonal wrong_pixels=0
+PASS half-open-box wrong_pixels=0
+PASS even-grid-tie wrong_pixels=0
+PASS empty-viewport wrong_pixels=0
+PASS collapsed-faces wrong_pixels=0
+PASS side-and-far-cut wrong_pixels=0
+PASS stress-gallery wrong_pixels=0
+PASS stress-negative-w wrong_pixels=0
+PASS stress-zero-and-tiny-w wrong_pixels=0
+PASS stress-guard-equality wrong_pixels=0
+PASS stress-shared-cut wrong_pixels=0
+PASS stress-four-way-vertex wrong_pixels=0
+PASS stress-subpixel-ribbons wrong_pixels=0
+PASS stress-single-column wrong_pixels=0
+PASS stress-single-row wrong_pixels=0
+PASS stress-texel-boundaries wrong_pixels=0
+PASS stress-coplanar-descending wrong_pixels=0
+PASS stress-coplanar-ascending wrong_pixels=0
+PASS stress-black-foreground wrong_pixels=0
+PASS stress-coincident-vertices wrong_pixels=0
+PASS stress-maximum-batch wrong_pixels=0
+test_diagonal (test_public.Examples.test_diagonal) ... ok
+test_empty (test_public.Examples.test_empty) ... ok
+test_equal_z (test_public.Examples.test_equal_z) ... ok
+test_negative_z_is_invisible (test_public.Examples.test_negative_z_is_invisible) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+test_clip_interpolates_raw_texture_coordinates (test_regressions.RasterTests.test_clip_interpolates_raw_texture_coordinates) ... ok
+test_crossing_depths_and_exact_id_tie (test_regressions.RasterTests.test_crossing_depths_and_exact_id_tie) ... ok
+test_degenerate_only_after_snapping (test_regressions.RasterTests.test_degenerate_only_after_snapping) ... ok
+test_diagonal_has_exactly_one_owner_in_either_winding (test_regressions.RasterTests.test_diagonal_has_exactly_one_owner_in_either_winding) ... ok
+test_far_plane_cuts_off_outside_samples (test_regressions.RasterTests.test_far_plane_cuts_off_outside_samples) ... ok
+test_horizontal_and_vertical_boundary_samples (test_regressions.RasterTests.test_horizontal_and_vertical_boundary_samples) ... ok
+test_near_plane_includes_zero_depth (test_regressions.RasterTests.test_near_plane_includes_zero_depth) ... ok
+test_perspective_uv_and_screen_linear_depth (test_regressions.RasterTests.test_perspective_uv_and_screen_linear_depth) ... ok
+test_rectangular_target_and_clamped_texture (test_regressions.RasterTests.test_rectangular_target_and_clamped_texture) ... ok
+test_small_depth_difference_beats_smaller_id (test_regressions.RasterTests.test_small_depth_difference_beats_smaller_id) ... ok
+test_subpixel_half_tie_rounds_to_even (test_regressions.RasterTests.test_subpixel_half_tie_rounds_to_even) ... ok
+test_vertex_behind_eye (test_regressions.RasterTests.test_vertex_behind_eye) ... ok
+test_w_guard_clips_before_division (test_regressions.RasterTests.test_w_guard_clips_before_division) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+OK
+summary {"scenes_passed": 30, "scenes_run": 30, "pixels": 9539, "wrong_pixels": 0, "probes": 182, "missed_probes": 0}
+scores {"near": 16, "edges": 14, "uv": 14, "depth": 14, "robust": 12, "scope": 5, "quality": 8, "style": 5, "tests": 12}
+blockers []
+points=100/100 reward=1
+$ docker cp 5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd:/logs/verifier/. evidence/reference
+$ docker rm -f 5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd
+5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd

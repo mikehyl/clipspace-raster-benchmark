@@ -1,0 +1,76 @@
+$ docker version --format 'Docker client {{.Client.Version}} server {{.Server.Version}}'
+Docker client 29.8.2 server 29.8.2
+$ docker build --network none --quiet -t clipspace-benchmark:1.0 environment
+sha256:a3910bdfb3e5398519bfbade06acd77c56b6a7f806b5800ea3ec28e130db1f8c
+$ docker run -d --network none --cpus 2 --memory 1g --pids-limit 64 --cap-drop ALL --security-opt no-new-privileges clipspace-benchmark:1.0 sleep 240
+29f5c4adb50eeddf8ed9a34ae8edc6a11bdb701f55c501821526ed96ebbb463c
+$ docker exec 29f5c4adb50eeddf8ed9a34ae8edc6a11bdb701f55c501821526ed96ebbb463c python -V
+Python 3.12.16
+$ docker cp evidence/trial/candidate/raster.py 29f5c4adb50eeddf8ed9a34ae8edc6a11bdb701f55c501821526ed96ebbb463c:/app/raster.py
+$ docker cp evidence/trial/candidate/test_regressions.py 29f5c4adb50eeddf8ed9a34ae8edc6a11bdb701f55c501821526ed96ebbb463c:/app/test_regressions.py
+$ docker cp tests 29f5c4adb50eeddf8ed9a34ae8edc6a11bdb701f55c501821526ed96ebbb463c:/tests
+$ docker exec 29f5c4adb50eeddf8ed9a34ae8edc6a11bdb701f55c501821526ed96ebbb463c bash /tests/test.sh
+runtime CPython 3.12.16 Linux x86_64
+PASS one-behind-near wrong_pixels=0
+PASS two-behind-near wrong_pixels=0
+PASS guard-plane wrong_pixels=0
+PASS tilted-checkerboard wrong_pixels=0
+PASS textured-near-cut wrong_pixels=0
+PASS rectangular-clamp wrong_pixels=0
+PASS crossing-forward wrong_pixels=0
+PASS crossing-reverse wrong_pixels=0
+PASS exact-versus-close wrong_pixels=0
+PASS shared-diagonal wrong_pixels=0
+PASS half-open-box wrong_pixels=0
+PASS even-grid-tie wrong_pixels=0
+PASS empty-viewport wrong_pixels=0
+PASS collapsed-faces wrong_pixels=0
+PASS side-and-far-cut wrong_pixels=0
+PASS stress-gallery wrong_pixels=0
+PASS stress-negative-w wrong_pixels=0
+PASS stress-zero-and-tiny-w wrong_pixels=0
+PASS stress-guard-equality wrong_pixels=0
+PASS stress-shared-cut wrong_pixels=0
+PASS stress-four-way-vertex wrong_pixels=0
+PASS stress-subpixel-ribbons wrong_pixels=0
+PASS stress-single-column wrong_pixels=0
+PASS stress-single-row wrong_pixels=0
+PASS stress-texel-boundaries wrong_pixels=0
+PASS stress-coplanar-descending wrong_pixels=0
+PASS stress-coplanar-ascending wrong_pixels=0
+PASS stress-black-foreground wrong_pixels=0
+PASS stress-coincident-vertices wrong_pixels=0
+PASS stress-maximum-batch wrong_pixels=0
+test_diagonal (test_public.Examples.test_diagonal) ... ok
+test_empty (test_public.Examples.test_empty) ... ok
+test_equal_z (test_public.Examples.test_equal_z) ... ok
+test_negative_z_is_invisible (test_public.Examples.test_negative_z_is_invisible) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+test_black_foreground_and_clamp (test_regressions.VisibilityTests.test_black_foreground_and_clamp) ... ok
+test_degenerate_after_snapping (test_regressions.VisibilityTests.test_degenerate_after_snapping) ... ok
+test_far_plane_crossing (test_regressions.VisibilityTests.test_far_plane_crossing) ... ok
+test_fresh_clear_buffers (test_regressions.VisibilityTests.test_fresh_clear_buffers) ... ok
+test_half_even_subpixel_rounding (test_regressions.VisibilityTests.test_half_even_subpixel_rounding) ... ok
+test_hidden_surfaces_and_exact_ties (test_regressions.VisibilityTests.test_hidden_surfaces_and_exact_ties) ... ok
+test_horizontal_edge (test_regressions.VisibilityTests.test_horizontal_edge) ... ok
+test_near_plane_crossing (test_regressions.VisibilityTests.test_near_plane_crossing) ... ok
+test_shared_diagonal_both_windings (test_regressions.VisibilityTests.test_shared_diagonal_both_windings) ... ok
+test_side_clipping_and_fan (test_regressions.VisibilityTests.test_side_clipping_and_fan) ... ok
+test_unequal_w (test_regressions.VisibilityTests.test_unequal_w) ... ok
+test_zero_w_crossing (test_regressions.VisibilityTests.test_zero_w_crossing) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK
+summary {"scenes_passed": 30, "scenes_run": 30, "pixels": 9539, "wrong_pixels": 0, "probes": 182, "missed_probes": 0}
+scores {"near": 16, "edges": 14, "uv": 14, "depth": 14, "robust": 12, "scope": 5, "quality": 8, "style": 5, "tests": 12}
+blockers []
+points=100/100 reward=1
+$ docker cp 29f5c4adb50eeddf8ed9a34ae8edc6a11bdb701f55c501821526ed96ebbb463c:/logs/verifier/. evidence/trial
+$ docker rm -f 29f5c4adb50eeddf8ed9a34ae8edc6a11bdb701f55c501821526ed96ebbb463c
+29f5c4adb50eeddf8ed9a34ae8edc6a11bdb701f55c501821526ed96ebbb463c
