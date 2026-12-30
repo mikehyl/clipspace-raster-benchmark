@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "python": "3.14.6",
+  "answers": {
+    "starter": {
+      "points": 17,
+      "reward": 0,
+      "scenes_passed": 1,
+      "scenes_run": 35,
+      "pixels": 9577,
+      "wrong_pixels": 6457,
+      "probes": 187,
+      "missed_probes": 174
+    },
+    "reference": {
+      "points": 100,
+      "reward": 1,
+      "scenes_passed": 35,
+      "scenes_run": 35,
+      "pixels": 9577,
+      "wrong_pixels": 0,
+      "probes": 187,
+      "missed_probes": 0,
+      "additional_positions": 378720
+    },
+    "trial": {
+      "points": 100,
+      "reward": 1,
+      "scenes_passed": 35,
+      "scenes_run": 35,
+      "pixels": 9577,
+      "wrong_pixels": 0,
+      "probes": 187,
+      "missed_probes": 0,
+      "additional_positions": 378720
+    }
+  },
+  "faults_detected": 14
+}

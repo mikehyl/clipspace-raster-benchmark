@@ -217,4 +217,48 @@ def cases():
     ], "The oversized face spans the viewport. Its plane d = 1/2 + X/8 "
        "reaches the far limit at X = 4, leaving exactly four columns.")
 
+    # Binary64 tests use an exact texel index or owner, not an epsilon on color.
+    add("canonical-cut-coverage", "near", [
+        (1, (0.9998046875000002, -1., -.25, 1., 0., 0.),
+         (-0.1986328125, 1., .75, 1., 0., 0.), (1., 1., .75, 1., 0., 0.))
+    ], [_miss(2, 1)],
+        "Sorted B to A gives x=0.7001953125000002, mapping to subpixel 871. "
+        "B maps to 410. Halfway along the clipped edge it lies at 640.5, "
+        "excluding center x=640. Swapping the interpolation endpoints rounds "
+        "to 870 instead and incorrectly includes the sample.", (4, 4))
+
+    add("canonical-cut-attribute", "near", [
+        (3, (-1., 1., -.25, 1., .1, 0.), (-1., -1., .75, 1., .5, 0.),
+         (1., 1., .75, 1., .5, 0.))
+    ], [(0, 2, (2, 2, 2), .5, 3)],
+        "At (0.5,2.5), depth = -1/4 + 3/4. The canonical clip order gives "
+        "the interpolated u=0.4 and floor(u*5)=2. Traversal-order clipping "
+        "can put this point immediately below the texel boundary.",
+        (4, 4), [[(i, i, i) for i in range(5)]])
+
+    size = (2, 2)
+    add("divide-before-weight", "uv", [
+        (1, *(_vertex(size, x, y, .5, (.875, 0.), 3.) for x, y in [(0, 0), (2, 0), (0, 2)]))
+    ], [(0, 0, (7, 0, 0), .5, 1)],
+        "Weights (1/2,1/4,1/4) preserve (.875/3)/(1/3), selecting column 7. "
+        "Replacing direct division with .875*(1/3) moves this to column 6.",
+        size, [[(i, 0, 0) for i in range(8)]])
+
+    size = (1, 1)
+    full = [(0, 0), (1, 0), (.5, 1)]
+    add("rounding-from-below", "uv", [
+        (3, *(_vertex(size, x, y, .5, (.75, 0.), 5.) for x, y in full))
+    ], [(0, 0, (2, 0, 0), .5, 3)],
+        "The exact binary64 operation (.75/5)/(1/5) rounds to 0.7499999999999999. "
+        "Its product with 4 is below 3. Precomputing a reciprocal and multiplying "
+        "by .75 instead selects column 3.", size, [[(i, 0, 0) for i in range(4)]])
+
+    add("neighboring-depth", "depth", [
+        _flat(size, 9, full, .5, TL),
+        _flat(size, 1, full, .5 + 2**-53, TR),
+    ], [(0, 0, GOLD, .5, 9)],
+        "Dyadic weights (1/4,1/4,1/2) preserve both depths exactly. The next "
+        "binary64 value above 0.5 is farther, so the larger ID wins. The "
+        "absolute tolerance for depth output cannot change exact ownership.", size)
+
     return result

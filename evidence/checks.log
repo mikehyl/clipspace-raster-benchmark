@@ -1,6 +1,6 @@
 Host Windows AMD64 CPython 3.14.6
 $ python -B tools/freeze.py
-checked 182 independent probes and generated 30 frames
+checked 187 independent probes and generated 35 frames
 all uncompressed samples match the frozen fixtures
 $ python -B tools/selfcheck.py
 control                 points=100 reward=1 check=PASS
@@ -9,12 +9,15 @@ external dependency     points=  0 reward=0 check=PASS
 broken syntax           points=  0 reward=0 check=PASS
 missing regressions     points= 88 reward=0 check=PASS
 covered NaN             points= 22 reward=0 check=PASS
-last writer wins        points= 65 reward=0 check=PASS
-uncut near plane        points= 75 reward=0 check=PASS
-wrong texture           points= 33 reward=0 check=PASS
+last writer wins        points= 67 reward=0 check=PASS
+uncut near plane        points= 77 reward=0 check=PASS
+wrong texture           points= 36 reward=0 check=PASS
 closed shared edges     points= 59 reward=0 check=PASS
-input mutation          points= 58 reward=0 check=PASS
+input mutation          points= 60 reward=0 check=PASS
 precomputed color       points= 22 reward=0 check=PASS
+rounded depth           points= 98 reward=0 check=PASS
+unsorted clip           points= 96 reward=0 check=PASS
+multiplied UV           points= 96 reward=0 check=PASS
 Trial regressions against the independent reference
 test_black_foreground_and_clamp (test_regressions.VisibilityTests.test_black_foreground_and_clamp) ... ok
 test_degenerate_after_snapping (test_regressions.VisibilityTests.test_degenerate_after_snapping) ... ok
@@ -38,3 +41,7 @@ starter evidence checked 17 points
 reference evidence checked 100 points
 trial evidence checked 100 points
 trial input/output hashes, patch and probes checked
+Harbor Task parser (0.32.0 wheel on import path), tools/harbor_check.py
+Harbor 0.32.0 valid task directory chengzi/clipspace-raster-benchmark
+schema 1.4 network no-network
+verifier timeout 120.0

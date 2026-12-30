@@ -26,7 +26,7 @@ def run_case(name, code, issue=None, *, tamper=False, empty=False, check=None):
         if tamper:
             (app / "test_public.py").write_text("# removed\n", encoding="utf-8")
         result = subprocess.run([sys.executable, "-I", "-B", str(ROOT / "tests/verify.py"), str(app), str(out)],
-                                capture_output=True, text=True, timeout=30, check=True)
+                                capture_output=True, timeout=30, check=True)
         report = json.loads((out / "grade.json").read_text())
         assert report["reward"] == int(name == "control"), (name, result.stdout)
         if issue:
@@ -66,7 +66,23 @@ def main():
              "mutated input")
     run_case("precomputed color", replace_once("return texture[row][column]", "return (10, 30, 40)"),
              "texture or ID remapping")
+    # Catch three plausible near-miss solutions without touching the trial.
+    run_case("rounded depth", replace_once(
+        "if (z, face_id) < (depth[index], owner[index]):",
+        "if (round(z, 14), face_id) < (round(depth[index], 14), owner[index]):"),
+        check=lambda r: failed_at(r, "neighboring-depth", "wrong_owner"))
+    run_case("unsorted clip", replace_once(
+        "    if b < a:\n        a, b = b, a\n        fa, fb = fb, fa\n", ""),
+        check=lambda r: failed_at(r, "canonical-cut-coverage", "wrong_owner")
+        and failed_at(r, "canonical-cut-attribute", "wrong_rgb"))
+    run_case("multiplied UV", replace_once("u / w, v / w", "u * (1 / w), v * (1 / w)"),
+             check=lambda r: failed_at(r, "divide-before-weight", "wrong_rgb")
+             and failed_at(r, "rounding-from-below", "wrong_rgb"))
     cross_check()
+
+
+def failed_at(report, scene, channel):
+    return any(s["name"] == scene and s.get(channel, 0) > 0 for s in report["scenes"])
 
 
 if __name__ == "__main__":

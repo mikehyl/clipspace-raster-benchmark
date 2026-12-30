@@ -223,6 +223,76 @@
       "pass": true
     },
     {
+      "name": "canonical-cut-coverage",
+      "group": "near",
+      "pixels": 16,
+      "wrong_pixels": 0,
+      "wrong_rgb": 0,
+      "wrong_depth": 0,
+      "wrong_owner": 0,
+      "first_bad_xy": null,
+      "probes": 1,
+      "missed_probes": [],
+      "issues": [],
+      "pass": true
+    },
+    {
+      "name": "canonical-cut-attribute",
+      "group": "near",
+      "pixels": 16,
+      "wrong_pixels": 0,
+      "wrong_rgb": 0,
+      "wrong_depth": 0,
+      "wrong_owner": 0,
+      "first_bad_xy": null,
+      "probes": 1,
+      "missed_probes": [],
+      "issues": [],
+      "pass": true
+    },
+    {
+      "name": "divide-before-weight",
+      "group": "uv",
+      "pixels": 4,
+      "wrong_pixels": 0,
+      "wrong_rgb": 0,
+      "wrong_depth": 0,
+      "wrong_owner": 0,
+      "first_bad_xy": null,
+      "probes": 1,
+      "missed_probes": [],
+      "issues": [],
+      "pass": true
+    },
+    {
+      "name": "rounding-from-below",
+      "group": "uv",
+      "pixels": 1,
+      "wrong_pixels": 0,
+      "wrong_rgb": 0,
+      "wrong_depth": 0,
+      "wrong_owner": 0,
+      "first_bad_xy": null,
+      "probes": 1,
+      "missed_probes": [],
+      "issues": [],
+      "pass": true
+    },
+    {
+      "name": "neighboring-depth",
+      "group": "depth",
+      "pixels": 1,
+      "wrong_pixels": 0,
+      "wrong_rgb": 0,
+      "wrong_depth": 0,
+      "wrong_owner": 0,
+      "first_bad_xy": null,
+      "probes": 1,
+      "missed_probes": [],
+      "issues": [],
+      "pass": true
+    },
+    {
       "name": "stress-gallery",
       "group": "uv",
       "pixels": 5760,
@@ -528,11 +598,11 @@
   "points": 100,
   "reward": 1,
   "summary": {
-    "scenes_passed": 30,
-    "scenes_run": 30,
-    "pixels": 9539,
+    "scenes_passed": 35,
+    "scenes_run": 35,
+    "pixels": 9577,
     "wrong_pixels": 0,
-    "probes": 182,
+    "probes": 187,
     "missed_probes": 0
   }
 }

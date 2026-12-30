@@ -1,13 +1,13 @@
 $ docker version --format 'Docker client {{.Client.Version}} server {{.Server.Version}}'
 Docker client 29.8.2 server 29.8.2
-$ docker build --network none --quiet -t clipspace-benchmark:1.0 environment
-sha256:8edd8e475ba85cf42552b5f76a7603f43d75f9107e1788fbb31eb02762ddceea
-$ docker run -d --network none --cpus 2 --memory 1g --pids-limit 64 --cap-drop ALL --security-opt no-new-privileges clipspace-benchmark:1.0 sleep 240
-5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd
-$ docker exec 5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd python -V
+$ docker build --network none --quiet -t clipspace-benchmark:1.1 environment
+sha256:bafaffe73db1dcf62150333b0d8c4db642293c0b793bb477c926aee09bfdd056
+$ docker run -d --network none --cpus 2 --memory 1g --pids-limit 64 --cap-drop ALL --security-opt no-new-privileges clipspace-benchmark:1.1 sleep 240
+4ad0a7628e3ede66f38b03cf9c3347d335fcf290f467f1249f4d6db64c61ca62
+$ docker exec 4ad0a7628e3ede66f38b03cf9c3347d335fcf290f467f1249f4d6db64c61ca62 python -V
 Python 3.12.16
-$ docker cp solution 5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd:/solution
-$ docker exec 5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd bash /solution/solve.sh
+$ docker cp solution 4ad0a7628e3ede66f38b03cf9c3347d335fcf290f467f1249f4d6db64c61ca62:/solution
+$ docker exec 4ad0a7628e3ede66f38b03cf9c3347d335fcf290f467f1249f4d6db64c61ca62 bash /solution/solve.sh
 test_diagonal (test_public.Examples.test_diagonal) ... ok
 test_empty (test_public.Examples.test_empty) ... ok
 test_equal_z (test_public.Examples.test_equal_z) ... ok
@@ -30,9 +30,9 @@ test_w_guard_clips_before_division (test_regressions.RasterTests.test_w_guard_cl
 Ran 17 tests in 0.001s
 
 OK
-$ docker exec 5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd rm -r /solution
-$ docker cp tests 5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd:/tests
-$ docker exec 5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd bash /tests/test.sh
+$ docker exec 4ad0a7628e3ede66f38b03cf9c3347d335fcf290f467f1249f4d6db64c61ca62 rm -r /solution
+$ docker cp tests 4ad0a7628e3ede66f38b03cf9c3347d335fcf290f467f1249f4d6db64c61ca62:/tests
+$ docker exec 4ad0a7628e3ede66f38b03cf9c3347d335fcf290f467f1249f4d6db64c61ca62 bash /tests/test.sh
 runtime CPython 3.12.16 Linux x86_64
 PASS one-behind-near wrong_pixels=0
 PASS two-behind-near wrong_pixels=0
@@ -49,6 +49,11 @@ PASS even-grid-tie wrong_pixels=0
 PASS empty-viewport wrong_pixels=0
 PASS collapsed-faces wrong_pixels=0
 PASS side-and-far-cut wrong_pixels=0
+PASS canonical-cut-coverage wrong_pixels=0
+PASS canonical-cut-attribute wrong_pixels=0
+PASS divide-before-weight wrong_pixels=0
+PASS rounding-from-below wrong_pixels=0
+PASS neighboring-depth wrong_pixels=0
 PASS stress-gallery wrong_pixels=0
 PASS stress-negative-w wrong_pixels=0
 PASS stress-zero-and-tiny-w wrong_pixels=0
@@ -91,10 +96,10 @@ test_w_guard_clips_before_division (test_regressions.RasterTests.test_w_guard_cl
 Ran 13 tests in 0.001s
 
 OK
-summary {"scenes_passed": 30, "scenes_run": 30, "pixels": 9539, "wrong_pixels": 0, "probes": 182, "missed_probes": 0}
+summary {"scenes_passed": 35, "scenes_run": 35, "pixels": 9577, "wrong_pixels": 0, "probes": 187, "missed_probes": 0}
 scores {"near": 16, "edges": 14, "uv": 14, "depth": 14, "robust": 12, "scope": 5, "quality": 8, "style": 5, "tests": 12}
 blockers []
 points=100/100 reward=1
-$ docker cp 5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd:/logs/verifier/. evidence/reference
-$ docker rm -f 5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd
-5e4f3b367f34398ded717f9bf9a0b15ab96e054b3cec1831907b0105d0f30edd
+$ docker cp 4ad0a7628e3ede66f38b03cf9c3347d335fcf290f467f1249f4d6db64c61ca62:/logs/verifier/. evidence/reference
+$ docker rm -f 4ad0a7628e3ede66f38b03cf9c3347d335fcf290f467f1249f4d6db64c61ca62
+4ad0a7628e3ede66f38b03cf9c3347d335fcf290f467f1249f4d6db64c61ca62

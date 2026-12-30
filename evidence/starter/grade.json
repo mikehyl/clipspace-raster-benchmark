@@ -986,6 +986,117 @@
       "pass": false
     },
     {
+      "name": "canonical-cut-coverage",
+      "group": "near",
+      "pixels": 16,
+      "wrong_pixels": 4,
+      "wrong_rgb": 0,
+      "wrong_depth": 4,
+      "wrong_owner": 0,
+      "first_bad_xy": [
+        2,
+        0
+      ],
+      "probes": 1,
+      "missed_probes": [],
+      "issues": [
+        "nonfinite or out-of-range covered depth"
+      ],
+      "pass": false
+    },
+    {
+      "name": "canonical-cut-attribute",
+      "group": "near",
+      "pixels": 16,
+      "wrong_pixels": 10,
+      "wrong_rgb": 5,
+      "wrong_depth": 10,
+      "wrong_owner": 4,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 1,
+      "missed_probes": [
+        [
+          0,
+          2
+        ]
+      ],
+      "issues": [
+        "nonfinite or out-of-range covered depth"
+      ],
+      "pass": false
+    },
+    {
+      "name": "divide-before-weight",
+      "group": "uv",
+      "pixels": 4,
+      "wrong_pixels": 3,
+      "wrong_rgb": 1,
+      "wrong_depth": 2,
+      "wrong_owner": 2,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 1,
+      "missed_probes": [
+        [
+          0,
+          0
+        ]
+      ],
+      "issues": [],
+      "pass": false
+    },
+    {
+      "name": "rounding-from-below",
+      "group": "uv",
+      "pixels": 1,
+      "wrong_pixels": 1,
+      "wrong_rgb": 1,
+      "wrong_depth": 0,
+      "wrong_owner": 0,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 1,
+      "missed_probes": [
+        [
+          0,
+          0
+        ]
+      ],
+      "issues": [],
+      "pass": false
+    },
+    {
+      "name": "neighboring-depth",
+      "group": "depth",
+      "pixels": 1,
+      "wrong_pixels": 1,
+      "wrong_rgb": 0,
+      "wrong_depth": 0,
+      "wrong_owner": 1,
+      "first_bad_xy": [
+        0,
+        0
+      ],
+      "probes": 1,
+      "missed_probes": [
+        [
+          0,
+          0
+        ]
+      ],
+      "issues": [
+        "order or repeat dependence"
+      ],
+      "pass": false
+    },
+    {
       "name": "stress-gallery",
       "group": "uv",
       "pixels": 5760,
@@ -1280,10 +1391,10 @@
   "reward": 0,
   "summary": {
     "scenes_passed": 1,
-    "scenes_run": 30,
-    "pixels": 9539,
-    "wrong_pixels": 6438,
-    "probes": 182,
-    "missed_probes": 170
+    "scenes_run": 35,
+    "pixels": 9577,
+    "wrong_pixels": 6457,
+    "probes": 187,
+    "missed_probes": 174
   }
 }

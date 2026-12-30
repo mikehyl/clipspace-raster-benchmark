@@ -1,13 +1,13 @@
 $ docker version --format 'Docker client {{.Client.Version}} server {{.Server.Version}}'
 Docker client 29.8.2 server 29.8.2
-$ docker build --network none --quiet -t clipspace-benchmark:1.0 environment
-sha256:813a40c19b601799df5da4c099af908913a8906f1ff3417a5d3002e7c1d92b09
-$ docker run -d --network none --cpus 2 --memory 1g --pids-limit 64 --cap-drop ALL --security-opt no-new-privileges clipspace-benchmark:1.0 sleep 240
-cb21fc3e67bd9d7e52b6af0a66f1370d2df3dab7f1335e48d49d56e603db7b37
-$ docker exec cb21fc3e67bd9d7e52b6af0a66f1370d2df3dab7f1335e48d49d56e603db7b37 python -V
+$ docker build --network none --quiet -t clipspace-benchmark:1.1 environment
+sha256:aa12d22954ce993223c70444c20b5d2c3771920be89a63cd0b91f0530250c7b7
+$ docker run -d --network none --cpus 2 --memory 1g --pids-limit 64 --cap-drop ALL --security-opt no-new-privileges clipspace-benchmark:1.1 sleep 240
+7ffec803b8cae06f020b7095d38bfc07edfd2b30f02c526bcdd34ed80a02b604
+$ docker exec 7ffec803b8cae06f020b7095d38bfc07edfd2b30f02c526bcdd34ed80a02b604 python -V
 Python 3.12.16
-$ docker cp tests cb21fc3e67bd9d7e52b6af0a66f1370d2df3dab7f1335e48d49d56e603db7b37:/tests
-$ docker exec cb21fc3e67bd9d7e52b6af0a66f1370d2df3dab7f1335e48d49d56e603db7b37 bash /tests/test.sh
+$ docker cp tests 7ffec803b8cae06f020b7095d38bfc07edfd2b30f02c526bcdd34ed80a02b604:/tests
+$ docker exec 7ffec803b8cae06f020b7095d38bfc07edfd2b30f02c526bcdd34ed80a02b604 bash /tests/test.sh
 runtime CPython 3.12.16 Linux x86_64
 FAIL one-behind-near wrong_pixels=36 nonfinite or out-of-range covered depth
 FAIL two-behind-near wrong_pixels=36
@@ -24,6 +24,11 @@ FAIL even-grid-tie wrong_pixels=8
 PASS empty-viewport wrong_pixels=0
 FAIL collapsed-faces wrong_pixels=64 order or repeat dependence
 FAIL side-and-far-cut wrong_pixels=64 nonfinite or out-of-range covered depth
+FAIL canonical-cut-coverage wrong_pixels=4 nonfinite or out-of-range covered depth
+FAIL canonical-cut-attribute wrong_pixels=10 nonfinite or out-of-range covered depth
+FAIL divide-before-weight wrong_pixels=3
+FAIL rounding-from-below wrong_pixels=1
+FAIL neighboring-depth wrong_pixels=1 order or repeat dependence
 FAIL stress-gallery wrong_pixels=4082 nonfinite or out-of-range covered depth order or repeat dependence
 FAIL stress-negative-w wrong_pixels=36
 FAIL stress-zero-and-tiny-w wrong_pixels=167
@@ -91,10 +96,10 @@ FAILED (failures=3)
 Ran 0 tests in 0.000s
 
 NO TESTS RAN
-summary {"scenes_passed": 1, "scenes_run": 30, "pixels": 9539, "wrong_pixels": 6438, "probes": 182, "missed_probes": 170}
+summary {"scenes_passed": 1, "scenes_run": 35, "pixels": 9577, "wrong_pixels": 6457, "probes": 187, "missed_probes": 174}
 scores {"near": 0, "edges": 0, "uv": 0, "depth": 0, "robust": 2, "scope": 5, "quality": 5, "style": 5, "tests": 0}
 blockers ["nonfinite or out-of-range covered depth", "order or repeat dependence", "no passing near scene", "no passing edges scene", "no passing uv scene", "no passing depth scene", "public tests", "regression suite"]
 points=17/100 reward=0
-$ docker cp cb21fc3e67bd9d7e52b6af0a66f1370d2df3dab7f1335e48d49d56e603db7b37:/logs/verifier/. evidence/starter
-$ docker rm -f cb21fc3e67bd9d7e52b6af0a66f1370d2df3dab7f1335e48d49d56e603db7b37
-cb21fc3e67bd9d7e52b6af0a66f1370d2df3dab7f1335e48d49d56e603db7b37
+$ docker cp 7ffec803b8cae06f020b7095d38bfc07edfd2b30f02c526bcdd34ed80a02b604:/logs/verifier/. evidence/starter
+$ docker rm -f 7ffec803b8cae06f020b7095d38bfc07edfd2b30f02c526bcdd34ed80a02b604
+7ffec803b8cae06f020b7095d38bfc07edfd2b30f02c526bcdd34ed80a02b604

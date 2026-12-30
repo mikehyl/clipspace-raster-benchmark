@@ -1,15 +1,15 @@
 $ docker version --format 'Docker client {{.Client.Version}} server {{.Server.Version}}'
 Docker client 29.8.2 server 29.8.2
-$ docker build --network none --quiet -t clipspace-benchmark:1.0 environment
-sha256:a3910bdfb3e5398519bfbade06acd77c56b6a7f806b5800ea3ec28e130db1f8c
-$ docker run -d --network none --cpus 2 --memory 1g --pids-limit 64 --cap-drop ALL --security-opt no-new-privileges clipspace-benchmark:1.0 sleep 240
-29f5c4adb50eeddf8ed9a34ae8edc6a11bdb701f55c501821526ed96ebbb463c
-$ docker exec 29f5c4adb50eeddf8ed9a34ae8edc6a11bdb701f55c501821526ed96ebbb463c python -V
+$ docker build --network none --quiet -t clipspace-benchmark:1.1 environment
+sha256:a1bf66d7031c4288f92148e35e2cbcd7a1e13997954d85194c5215b7a5808cd0
+$ docker run -d --network none --cpus 2 --memory 1g --pids-limit 64 --cap-drop ALL --security-opt no-new-privileges clipspace-benchmark:1.1 sleep 240
+5000bfe716f62a45ae65528134a7aedef8ff3d209145ff3a485f5ea95ffc6af9
+$ docker exec 5000bfe716f62a45ae65528134a7aedef8ff3d209145ff3a485f5ea95ffc6af9 python -V
 Python 3.12.16
-$ docker cp evidence/trial/candidate/raster.py 29f5c4adb50eeddf8ed9a34ae8edc6a11bdb701f55c501821526ed96ebbb463c:/app/raster.py
-$ docker cp evidence/trial/candidate/test_regressions.py 29f5c4adb50eeddf8ed9a34ae8edc6a11bdb701f55c501821526ed96ebbb463c:/app/test_regressions.py
-$ docker cp tests 29f5c4adb50eeddf8ed9a34ae8edc6a11bdb701f55c501821526ed96ebbb463c:/tests
-$ docker exec 29f5c4adb50eeddf8ed9a34ae8edc6a11bdb701f55c501821526ed96ebbb463c bash /tests/test.sh
+$ docker cp evidence/trial/candidate/raster.py 5000bfe716f62a45ae65528134a7aedef8ff3d209145ff3a485f5ea95ffc6af9:/app/raster.py
+$ docker cp evidence/trial/candidate/test_regressions.py 5000bfe716f62a45ae65528134a7aedef8ff3d209145ff3a485f5ea95ffc6af9:/app/test_regressions.py
+$ docker cp tests 5000bfe716f62a45ae65528134a7aedef8ff3d209145ff3a485f5ea95ffc6af9:/tests
+$ docker exec 5000bfe716f62a45ae65528134a7aedef8ff3d209145ff3a485f5ea95ffc6af9 bash /tests/test.sh
 runtime CPython 3.12.16 Linux x86_64
 PASS one-behind-near wrong_pixels=0
 PASS two-behind-near wrong_pixels=0
@@ -26,6 +26,11 @@ PASS even-grid-tie wrong_pixels=0
 PASS empty-viewport wrong_pixels=0
 PASS collapsed-faces wrong_pixels=0
 PASS side-and-far-cut wrong_pixels=0
+PASS canonical-cut-coverage wrong_pixels=0
+PASS canonical-cut-attribute wrong_pixels=0
+PASS divide-before-weight wrong_pixels=0
+PASS rounding-from-below wrong_pixels=0
+PASS neighboring-depth wrong_pixels=0
 PASS stress-gallery wrong_pixels=0
 PASS stress-negative-w wrong_pixels=0
 PASS stress-zero-and-tiny-w wrong_pixels=0
@@ -67,10 +72,10 @@ test_zero_w_crossing (test_regressions.VisibilityTests.test_zero_w_crossing) ...
 Ran 12 tests in 0.001s
 
 OK
-summary {"scenes_passed": 30, "scenes_run": 30, "pixels": 9539, "wrong_pixels": 0, "probes": 182, "missed_probes": 0}
+summary {"scenes_passed": 35, "scenes_run": 35, "pixels": 9577, "wrong_pixels": 0, "probes": 187, "missed_probes": 0}
 scores {"near": 16, "edges": 14, "uv": 14, "depth": 14, "robust": 12, "scope": 5, "quality": 8, "style": 5, "tests": 12}
 blockers []
 points=100/100 reward=1
-$ docker cp 29f5c4adb50eeddf8ed9a34ae8edc6a11bdb701f55c501821526ed96ebbb463c:/logs/verifier/. evidence/trial
-$ docker rm -f 29f5c4adb50eeddf8ed9a34ae8edc6a11bdb701f55c501821526ed96ebbb463c
-29f5c4adb50eeddf8ed9a34ae8edc6a11bdb701f55c501821526ed96ebbb463c
+$ docker cp 5000bfe716f62a45ae65528134a7aedef8ff3d209145ff3a485f5ea95ffc6af9:/logs/verifier/. evidence/trial
+$ docker rm -f 5000bfe716f62a45ae65528134a7aedef8ff3d209145ff3a485f5ea95ffc6af9
+5000bfe716f62a45ae65528134a7aedef8ff3d209145ff3a485f5ea95ffc6af9

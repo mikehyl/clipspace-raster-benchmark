@@ -7,7 +7,7 @@ import shlex
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-IMAGE = "clipspace-benchmark:1.0"
+IMAGE = "clipspace-benchmark:1.1"
 VARIANTS = ("starter", "reference", "trial")
 
 
@@ -57,7 +57,7 @@ def evaluate(name, output_root):
         raise SystemExit("reference failed")
     if name == "starter" and grade["reward"] != 0:
         raise SystemExit("starter unexpectedly passed")
-    if grade["summary"]["scenes_run"] != 30:
+    if grade["summary"]["scenes_run"] != 35:
         raise SystemExit("incomplete scene suite")
     print(f"{name}: {grade['points']}/100 reward={grade['reward']}")
 

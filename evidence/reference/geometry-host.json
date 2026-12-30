@@ -1,0 +1,28 @@
+{
+  "python": "3.14.6",
+  "seed": 22810,
+  "sha256": "9389fe858e0657b6484e8bb4a7417d84a42f1b147b95c9eb3a8ef519d5bb895f",
+  "results": {
+    "intersect": {
+      "frames": 1200,
+      "outside_face": 93608,
+      "visible": 4868,
+      "near_rejected": 1291,
+      "far_rejected": 1226,
+      "guard_rejected": 551,
+      "excluded_singular_or_edge": 8,
+      "tested_pixels": 101544
+    },
+    "rectangles": {
+      "inside": 108404,
+      "rectangles": 600,
+      "tested_pixels": 276376,
+      "outside": 167972
+    },
+    "layers": {
+      "frames": 200,
+      "tested_pixels": 800
+    }
+  },
+  "tested_pixels": 378720
+}
